@@ -12,6 +12,7 @@ monitor, a VM or an RDP console: the real screens never see it.
     d.shot(hwnd, 'out/x.png')
 """
 import ctypes
+import os
 import ctypes.wintypes as W
 import struct
 import subprocess
@@ -167,6 +168,11 @@ class RECT(ctypes.Structure):
 
 def shot(hwnd, path):
     """PrintWindow into a 24-bit PNG (no PIL needed)."""
+    # PrintWindow on a hidden desktop can read the physical screen (the user's own
+    # windows): shots only where HIDDENRUN_SHOTS=1 says no user is on it (test box/VM).
+    if os.environ.get('HIDDENRUN_SHOTS') != '1':
+        print('[shot] refused: hidden-desktop PrintWindow can leak the real screen; set HIDDENRUN_SHOTS=1 on a test box')
+        return
     r = RECT()
     u32.GetWindowRect(hwnd, ctypes.byref(r))
     w, h = max(1, r.r - r.l), max(1, r.b - r.t)
