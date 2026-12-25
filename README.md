@@ -25,8 +25,7 @@ No screenshot yet: the harness drives the client on a hidden desktop, where
 
 You need **your own copy of the Napster 2.0 beta 10.3 installer**,
 `napv2b10-3.exe` (2,044,147 bytes, SHA-256
-`8cfd75933e593a06ef281c284689eb2c340456c8d8c6b9fb08721ff04a082e9b`; the
-Internet Archive has it, item `napv2b10-3`). Nothing from Napster is in this
+`8cfd75933e593a06ef281c284689eb2c340456c8d8c6b9fb08721ff04a082e9b`). Nothing from Napster is in this
 repository or downloaded for you; the installer is unpacked, never run, and
 everything is built on your machine from your copy.
 
